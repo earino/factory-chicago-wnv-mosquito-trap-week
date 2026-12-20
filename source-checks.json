@@ -1,0 +1,189 @@
+{
+  "checks": [
+    {
+      "check": "source field names",
+      "observed": "['SEASON YEAR', 'WEEK', 'WEEK_START', 'WEEK_END', 'TEST ID', 'BLOCK', 'TRAP', 'TRAP_TYPE', 'TEST DATE', 'NUMBER OF MOSQUITOES', 'RESULT', 'SPECIES', 'COMMUNITY AREA NUMBER', 'COMMUNITY AREA NAME', 'WARD', 'ZIP CODE', 'LATITUDE', 'LONGITUDE', 'LOCATION']",
+      "expected": "['SEASON YEAR', 'WEEK', 'WEEK_START', 'WEEK_END', 'TEST ID', 'BLOCK', 'TRAP', 'TRAP_TYPE', 'TEST DATE', 'NUMBER OF MOSQUITOES', 'RESULT', 'SPECIES', 'COMMUNITY AREA NUMBER', 'COMMUNITY AREA NAME', 'WARD', 'ZIP CODE', 'LATITUDE', 'LONGITUDE', 'LOCATION']",
+      "passed": true
+    },
+    {
+      "check": "source row count",
+      "observed": "45481",
+      "expected": "publisher export contains pool-level rows",
+      "passed": true
+    },
+    {
+      "check": "source RESULT examples",
+      "observed": "positive pools 3942; negative pools 36166",
+      "expected": "publisher documents both positive and negative RESULT values",
+      "passed": true
+    },
+    {
+      "check": "source SPECIES examples",
+      "observed": "['CULEX ERRATICUS', 'CULEX PIPIENS', 'CULEX PIPIENS/RESTUANS', 'CULEX RESTUANS', 'CULEX SALINARIUS', 'CULEX TARSALIS', 'CULEX TERRITANS', 'UNSPECIFIED CULEX']",
+      "expected": "publisher documents Culex species labels, including UNSPECIFIED CULEX where present",
+      "passed": true
+    },
+    {
+      "check": "tested pool population",
+      "observed": "rows 40108",
+      "expected": "at least one tested pool after source filters",
+      "passed": true
+    },
+    {
+      "check": "zero-mosquito filtering",
+      "observed": "source zero-or-missing rows 5373; included minimum mosquitoes 1.0",
+      "expected": "included tested pools have positive mosquito counts",
+      "passed": true
+    },
+    {
+      "check": "UNSPECIFIED CULEX classification",
+      "observed": "source rows 23; eligible rows 23; retained by Culex filter 23",
+      "expected": "UNSPECIFIED CULEX is a Culex label and every eligible row is retained by the Culex filter",
+      "passed": true
+    },
+    {
+      "check": "Culex pool population",
+      "observed": "eligible pool rows 40108; Culex pool rows 40108; non-Culex pool rows 0; trap-week groups with no Culex pools 0",
+      "expected": "at least one tested Culex pool remains after pool-level species filtering",
+      "passed": true
+    },
+    {
+      "check": "valid trap-week population",
+      "observed": "groups 22619",
+      "expected": "at least one valid trap-week",
+      "passed": true
+    },
+    {
+      "check": "invalid-result filtering",
+      "observed": "trap-week groups excluded with invalid Culex result 0; included results ['negative', 'positive']",
+      "expected": "included trap-weeks have only positive or negative Culex pool results",
+      "passed": true
+    },
+    {
+      "check": "non-Culex pool filtering",
+      "observed": "non-Culex pool rows dropped 0; trap-week groups with no Culex pools excluded 0; included species ['CULEX ERRATICUS', 'CULEX PIPIENS', 'CULEX PIPIENS/RESTUANS', 'CULEX RESTUANS', 'CULEX SALINARIUS', 'CULEX TARSALIS', 'CULEX TERRITANS', 'UNSPECIFIED CULEX']",
+      "expected": "non-Culex pools are dropped at pool level; included pools are all Culex, with UNSPECIFIED CULEX retained and assigned to species_share_other",
+      "passed": true
+    },
+    {
+      "check": "UNSPECIFIED CULEX species bucket",
+      "observed": "['other']",
+      "expected": "the source label UNSPECIFIED CULEX maps to the other Culex species share",
+      "passed": true
+    },
+    {
+      "check": "trap-week aggregation key present",
+      "observed": "columns contain key: True; rows 22619",
+      "expected": "aggregated frame carries the trap-week key after grouping",
+      "passed": true
+    },
+    {
+      "check": "split population",
+      "observed": "rows 22614",
+      "expected": "at least one row in train, eval or holdout",
+      "passed": true
+    },
+    {
+      "check": "included MMWR weeks",
+      "observed": "min 20; max 40",
+      "expected": "weeks 19 through 40",
+      "passed": true
+    },
+    {
+      "check": "included season years",
+      "observed": "min 2007; max 2026",
+      "expected": "season years 2007 through 2026",
+      "passed": true
+    },
+    {
+      "check": "included trap-week key completeness",
+      "observed": "empty trap 0; missing week start 0; source rows excluded for incomplete key 0",
+      "expected": "included trap-weeks have trap, season, week and week start",
+      "passed": true
+    },
+    {
+      "check": "trap-week ID uniqueness",
+      "observed": "duplicate IDs 0",
+      "expected": "zero duplicate IDs",
+      "passed": true
+    },
+    {
+      "check": "target values",
+      "observed": "[0, 1]",
+      "expected": "binary 0 and 1",
+      "passed": true
+    },
+    {
+      "check": "species share unit frame",
+      "observed": "max absolute deviation from one 2.22044604925e-16",
+      "expected": "shares are pool-count proportions and sum to one per trap-week",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "pool count unit frame",
+      "observed": "minimum pools 1; minimum mosquitoes 1",
+      "expected": "n_pools is a positive count and total mosquitoes is at least the pool count",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "coordinate unit frame",
+      "observed": "latitude range 41.6447200663 to 42.0178008501; longitude range -87.9053091251 to -87.531059811",
+      "expected": "latitude within -90 to 90 and longitude within -180 to 180 decimal degrees",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "prior_4wk_trap_positive_rate unit range",
+      "observed": "non-null 11196; min 0.0; max 1.0",
+      "expected": "proportion between zero and one",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "prior_4wk_community_positive_rate unit range",
+      "observed": "non-null 11611; min 0.0; max 1.0",
+      "expected": "proportion between zero and one",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "prior trap rate coverage",
+      "observed": "{'eval': 0, 'holdout': 0, 'train': 11196}",
+      "expected": "training rows have causal prior rates; eval and holdout are null where no eligible training label exists",
+      "passed": true
+    },
+    {
+      "check": "prior community rate coverage",
+      "observed": "{'eval': 0, 'holdout': 0, 'train': 11611}",
+      "expected": "training rows have causal prior rates; eval and holdout are null where no eligible training label exists",
+      "passed": true
+    },
+    {
+      "check": "split row counts",
+      "observed": "{'train': 12657, 'holdout': 6469, 'eval': 3488}",
+      "expected": "train, eval and holdout each nonempty",
+      "passed": true
+    },
+    {
+      "check": "CSV columns train",
+      "observed": "['trap_week_id', 'week_start', 'trap_type', 'species_share_pipiens_restuans', 'species_share_restuans', 'species_share_pipiens', 'species_share_territans', 'species_share_other', 'total_culex_mosquitoes', 'n_pools', 'week', 'season_year', 'community_area', 'latitude', 'longitude', 'prior_4wk_trap_positive_rate', 'prior_4wk_community_positive_rate', 'wnv_positive']",
+      "expected": "['trap_week_id', 'week_start', 'trap_type', 'species_share_pipiens_restuans', 'species_share_restuans', 'species_share_pipiens', 'species_share_territans', 'species_share_other', 'total_culex_mosquitoes', 'n_pools', 'week', 'season_year', 'community_area', 'latitude', 'longitude', 'prior_4wk_trap_positive_rate', 'prior_4wk_community_positive_rate', 'wnv_positive']",
+      "passed": true
+    },
+    {
+      "check": "CSV columns eval",
+      "observed": "['trap_week_id', 'week_start', 'trap_type', 'species_share_pipiens_restuans', 'species_share_restuans', 'species_share_pipiens', 'species_share_territans', 'species_share_other', 'total_culex_mosquitoes', 'n_pools', 'week', 'season_year', 'community_area', 'latitude', 'longitude', 'prior_4wk_trap_positive_rate', 'prior_4wk_community_positive_rate', 'wnv_positive']",
+      "expected": "['trap_week_id', 'week_start', 'trap_type', 'species_share_pipiens_restuans', 'species_share_restuans', 'species_share_pipiens', 'species_share_territans', 'species_share_other', 'total_culex_mosquitoes', 'n_pools', 'week', 'season_year', 'community_area', 'latitude', 'longitude', 'prior_4wk_trap_positive_rate', 'prior_4wk_community_positive_rate', 'wnv_positive']",
+      "passed": true
+    },
+    {
+      "check": "CSV columns holdout",
+      "observed": "['trap_week_id', 'week_start', 'trap_type', 'species_share_pipiens_restuans', 'species_share_restuans', 'species_share_pipiens', 'species_share_territans', 'species_share_other', 'total_culex_mosquitoes', 'n_pools', 'week', 'season_year', 'community_area', 'latitude', 'longitude', 'prior_4wk_trap_positive_rate', 'prior_4wk_community_positive_rate', 'wnv_positive']",
+      "expected": "['trap_week_id', 'week_start', 'trap_type', 'species_share_pipiens_restuans', 'species_share_restuans', 'species_share_pipiens', 'species_share_territans', 'species_share_other', 'total_culex_mosquitoes', 'n_pools', 'week', 'season_year', 'community_area', 'latitude', 'longitude', 'prior_4wk_trap_positive_rate', 'prior_4wk_community_positive_rate', 'wnv_positive']",
+      "passed": true
+    }
+  ]
+}

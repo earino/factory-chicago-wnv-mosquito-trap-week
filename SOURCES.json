@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+    "bytes": 54388,
+    "sha256": "33bc776e31920ea914ae50313279a6d4ee099b586a15db0f1873ebdbd6b8b3fe",
+    "retrieved_at_unix": 1797747399.2922232,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+    "bytes": 584390,
+    "sha256": "0fc9e39f0b5fc302eac36ae3969dcf8e3262cf321721c4a0fe21f0c07e06eb88",
+    "retrieved_at_unix": 1797747400.6178794,
+    "transport_attempts": 1
+  },
+  "chicago_wnv_mosquito_test_results.csv": {
+    "url": "https://data.cityofchicago.org/api/v3/views/jqe8-8r6s/export.csv?accessType=DOWNLOAD",
+    "bytes": 10522410,
+    "sha256": "99ad471659d36538527af372bbf15f7b4eb524a4a3fa69ac264908bad4d99d90",
+    "retrieved_at_unix": 1797747405.8590467,
+    "transport_attempts": 1
+  }
+}

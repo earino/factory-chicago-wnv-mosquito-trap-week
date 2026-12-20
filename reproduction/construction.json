@@ -1,0 +1,384 @@
+{
+  "construction_notes": "Repair only. The prior build classified Culex with species_norm.str.startswith('CULEX'), so the documented source label 'UNSPECIFIED CULEX' was treated as non-Culex; the group-level all_culex filter then dropped every trap-week containing it. Provided review evidence reports 23 source pool rows with SPECIES equal to UNSPECIFIED CULEX; their trap-weeks contain 82 pools, including 15 positive pools, so the old filter removed valid positive labels. The Culex test is now species_norm.str.contains('CULEX', regex=False, na=False), and the non-Culex exclusion is applied at pool level: non-Culex pool rows are dropped, a trap-week is retained when at least one tested Culex pool remains, and every included Culex pool must have RESULT positive or negative. UNSPECIFIED CULEX maps to species_share_other. New checks report source, eligible and Culex-filtered UNSPECIFIED CULEX row counts and require every eligible such row to pass the Culex filter; the non-Culex check reports dropped pool rows, trap-weeks with no Culex pools, and included species. No exact 23/82/15 count is hard-coded because the snapshot is provisional; the checks validate the classification rule and retain observed counts. Population, target, features, split windows, label timing and causal prior-rate logic are unchanged. Prior 4-week rates still use only training-split labels whose TEST DATE is before the scored WEEK_START, so eval and holdout rates are null where no eligible training label exists. Semantics otherwise unchanged: pools are zero-mosquito filtered, seasons 2007-2026 and MMWR weeks 19-40 required, remaining pools aggregate to one trap-week row with target any positive included Culex pool, species shares are pool-count shares summing to one, and unknown or invalid results are excluded rather than mapped to negative. Missing semantic evidence remains: CDPH publishes no per-trap-week sorting, pooling or PCR release timestamp, so prediction time is approximated by WEEK_START/WEEK_END; the export is a current provisional snapshot without an as-of date or historical version; prior-rate availability timing is assumed. No persistence score column exists, so references.persistence_column stays null with direction 1 and no entity columns. Unit checks cover species-share sums, pool counts versus summed mosquitoes, coordinate ranges and prior-rate ranges.",
+  "quality": {
+    "carry_columns": [],
+    "contract": {
+      "limitations": [
+        "Upstream license is the City of Chicago custom Data Terms of Use, not an open licence; it reserves intellectual property rights and allows the City to require termination of distribution. Redistribution must include the City's required disclaimer.",
+        "The source is a current-vintage, provisional snapshot; it does not provide an as-of date or historical version, and the exact sorting, pooling and PCR release timestamp is not published. Prediction time is approximated by collection week.",
+        "Zero-mosquito trap records are included in the source only from 5/28/2024 onward; they are excluded, so the tested-pool denominator is not fully comparable across 2007-2026.",
+        "The 2026 season is partial and provisional through 2026-10-03.",
+        "Multiple pools per trap-week are aggregated to one row; species composition and pool counts are known only after collection and sorting, not at the instant the trap is set.",
+        "Surveillance is not a random sample; trap locations and effort vary over time, and trap placement may respond to prior positives, so prior-history features can encode past vector-control decisions.",
+        "The source species label UNSPECIFIED CULEX is treated as Culex and counted in species_share_other; non-Culex pools are removed at the pool level, and a trap-week remains eligible when at least one tested Culex pool is present.",
+        "Pools with null, TBD, Testing Error or Not Tested results are excluded at trap-week level; unknown outcomes are never converted to negative labels.",
+        "Prior 4-week rates for eval and holdout use only training-split labels whose TEST DATE is before the scored row. Because scored eval and holdout labels are excluded and the split policy has seasonal embargoes, these rates are null when no eligible training label falls in the 28-day lookback; they are not imputed as zero.",
+        "Some included trap-weeks may lack TEST DATE; those labels cannot contribute to prior-rate history, and no date is imputed.",
+        "No weather, land-use, human-case or mosquito-abundance covariates are included; pool sizes are used as recorded even when above the documented 50-mosquito target."
+      ]
+    },
+    "evaluation_contract": {
+      "access": "isolated_rows",
+      "cross_row_audit": {
+        "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv are written; no auxiliary feature, label, or answer files are created.",
+        "probes": [],
+        "rationale": "Rows are trap-week aggregates of tested Culex pools split chronologically with embargoes; label-derived rates for eval and holdout use only training labels whose TEST DATE is before the scored row, excluding all scored eval and holdout labels."
+      },
+      "feature_evidence": {
+        "community_area": {
+          "availability": "Known at collection; current-vintage boundary.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field COMMUNITY AREA NUMBER; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "latitude": {
+          "availability": "Known at collection.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field LATITUDE; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "longitude": {
+          "availability": "Known at collection.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field LONGITUDE; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "n_pools": {
+          "availability": "Known at pooling, before PCR.",
+          "source": "Constructed count of tested Culex pool rows in the Chicago Data Portal WNV Mosquito Test Results export; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "prior_4wk_community_positive_rate": {
+          "availability": "Computed only from earlier trap-week labels whose TEST DATE is before the current WEEK_START; eval and holdout use only training-split labels, so covered rows may be null.",
+          "source": "Computed from RESULT and TEST DATE in the Chicago Data Portal WNV Mosquito Test Results export; CDPH documents PCR testing after pooling at https://www.chicago.gov/city/en/depts/cdph/supp_info/infectious/west_nile_virus_surveillance.html",
+          "status": "assumed"
+        },
+        "prior_4wk_trap_positive_rate": {
+          "availability": "Computed only from earlier trap-week labels whose TEST DATE is before the current WEEK_START; eval and holdout use only training-split labels, so covered rows may be null.",
+          "source": "Computed from RESULT and TEST DATE in the Chicago Data Portal WNV Mosquito Test Results export; CDPH documents PCR testing after pooling at https://www.chicago.gov/city/en/depts/cdph/supp_info/infectious/west_nile_virus_surveillance.html",
+          "status": "assumed"
+        },
+        "season_year": {
+          "availability": "Known at collection.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field SEASON YEAR; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "species_share_other": {
+          "availability": "Known after species identification and pooling, before PCR; includes the source label UNSPECIFIED CULEX.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field SPECIES; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "species_share_pipiens": {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field SPECIES; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "species_share_pipiens_restuans": {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field SPECIES; CDPH documents sorting and pooling at https://www.chicago.gov/city/en/depts/cdph/supp_info/infectious/west_nile_virus_surveillance.html",
+          "status": "verified"
+        },
+        "species_share_restuans": {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field SPECIES; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "species_share_territans": {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field SPECIES; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "total_culex_mosquitoes": {
+          "availability": "Known at pooling, before PCR.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field NUMBER OF MOSQUITOES; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "trap_type": {
+          "availability": "Known when the trap is set, before collection.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field TRAP_TYPE; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "trap_week_id": {
+          "availability": "Constructed at build time from source trap, season, week, trap type, community area and coordinates; the publisher does not provide a trap-week identifier.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results export fields TRAP, SEASON YEAR, WEEK, WEEK_START, TRAP_TYPE, COMMUNITY AREA NUMBER, COMMUNITY AREA NAME, LATITUDE and LONGITUDE; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "assumed"
+        },
+        "week": {
+          "availability": "Known at collection.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field WEEK; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        },
+        "week_start": {
+          "availability": "Collection week start, known at collection.",
+          "source": "Chicago Data Portal WNV Mosquito Test Results field WEEK_START; https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "status": "verified"
+        }
+      },
+      "limitations": [
+        "Upstream license is the City of Chicago custom Data Terms of Use, not an open licence; it reserves intellectual property rights and allows the City to require termination of distribution. Redistribution must include the City's required disclaimer.",
+        "The source is a current-vintage, provisional snapshot; it does not provide an as-of date or historical version, and the exact sorting, pooling and PCR release timestamp is not published. Prediction time is approximated by collection week.",
+        "Zero-mosquito trap records are included in the source only from 5/28/2024 onward; they are excluded, so the tested-pool denominator is not fully comparable across 2007-2026.",
+        "The 2026 season is partial and provisional through 2026-10-03.",
+        "Multiple pools per trap-week are aggregated to one row; species composition and pool counts are known only after collection and sorting, not at the instant the trap is set.",
+        "Surveillance is not a random sample; trap locations and effort vary over time, and trap placement may respond to prior positives, so prior-history features can encode past vector-control decisions.",
+        "The source species label UNSPECIFIED CULEX is treated as Culex and counted in species_share_other; non-Culex pools are removed at the pool level, and a trap-week remains eligible when at least one tested Culex pool is present.",
+        "Pools with null, TBD, Testing Error or Not Tested results are excluded at trap-week level; unknown outcomes are never converted to negative labels.",
+        "Prior 4-week rates for eval and holdout use only training-split labels whose TEST DATE is before the scored row. Because scored eval and holdout labels are excluded and the split policy has seasonal embargoes, these rates are null when no eligible training label falls in the 28-day lookback; they are not imputed as zero.",
+        "Some included trap-weeks may lack TEST DATE; those labels cannot contribute to prior-rate history, and no date is imputed.",
+        "No weather, land-use, human-case or mosquito-abundance covariates are included; pool sizes are used as recorded even when above the documented 50-mosquito target."
+      ],
+      "selection": {
+        "evidence": "Eligibility is fixed by collection week before PCR; CDPH documents collection, sorting, pooling and PCR testing, and the build excludes TEST DATE, TEST ID and RESULT from features.",
+        "kind": "prediction_time"
+      },
+      "training_label_timing": "unverified",
+      "use": "retrospective_research",
+      "vintage": {
+        "evidence": "The Chicago Data Portal export is a current Socrata snapshot; CDPH states all data are provisional and subject to change.",
+        "kind": "current_snapshot"
+      }
+    },
+    "event_key_column": "week_start",
+    "expected_duplicate_ids": 0,
+    "features": [
+      "trap_type",
+      "species_share_pipiens_restuans",
+      "species_share_restuans",
+      "species_share_pipiens",
+      "species_share_territans",
+      "species_share_other",
+      "total_culex_mosquitoes",
+      "n_pools",
+      "week",
+      "season_year",
+      "community_area",
+      "latitude",
+      "longitude",
+      "prior_4wk_trap_positive_rate",
+      "prior_4wk_community_positive_rate"
+    ],
+    "features_documented_at": "prediction_time",
+    "high_cardinality_columns": [
+      "trap_week_id",
+      "week_start"
+    ],
+    "id_columns": [
+      "trap_week_id"
+    ],
+    "label_source_columns": [
+      "RESULT"
+    ],
+    "limitations": [
+      "Upstream license is the City of Chicago custom Data Terms of Use, not an open licence; it reserves intellectual property rights and allows the City to require termination of distribution. Redistribution must include the City's required disclaimer.",
+      "The source is a current-vintage, provisional snapshot; it does not provide an as-of date or historical version, and the exact sorting, pooling and PCR release timestamp is not published. Prediction time is approximated by collection week.",
+      "Zero-mosquito trap records are included in the source only from 5/28/2024 onward; they are excluded, so the tested-pool denominator is not fully comparable across 2007-2026.",
+      "The 2026 season is partial and provisional through 2026-10-03.",
+      "Multiple pools per trap-week are aggregated to one row; species composition and pool counts are known only after collection and sorting, not at the instant the trap is set.",
+      "Surveillance is not a random sample; trap locations and effort vary over time, and trap placement may respond to prior positives, so prior-history features can encode past vector-control decisions.",
+      "The source species label UNSPECIFIED CULEX is treated as Culex and counted in species_share_other; non-Culex pools are removed at the pool level, and a trap-week remains eligible when at least one tested Culex pool is present.",
+      "Pools with null, TBD, Testing Error or Not Tested results are excluded at trap-week level; unknown outcomes are never converted to negative labels.",
+      "Prior 4-week rates for eval and holdout use only training-split labels whose TEST DATE is before the scored row. Because scored eval and holdout labels are excluded and the split policy has seasonal embargoes, these rates are null when no eligible training label falls in the 28-day lookback; they are not imputed as zero.",
+      "Some included trap-weeks may lack TEST DATE; those labels cannot contribute to prior-rate history, and no date is imputed.",
+      "No weather, land-use, human-case or mosquito-abundance covariates are included; pool sizes are used as recorded even when above the documented 50-mosquito target."
+    ],
+    "measurements": [
+      {
+        "column": "total_culex_mosquitoes",
+        "frame": "sum of NUMBER OF MOSQUITOES across tested Culex pools in the trap-week",
+        "unit": "female Culex mosquitoes"
+      },
+      {
+        "column": "n_pools",
+        "frame": "count of tested Culex pools in the trap-week",
+        "unit": "tested pools"
+      },
+      {
+        "column": "prior_4wk_trap_positive_rate",
+        "frame": "positive pools divided by tested pools at the same trap in the prior 28 days, using only labels available before the current prediction time",
+        "unit": "proportion of tested pools"
+      },
+      {
+        "column": "prior_4wk_community_positive_rate",
+        "frame": "positive pools divided by tested pools in the same community area in the prior 28 days, using only labels available before the current prediction time",
+        "unit": "proportion of tested pools"
+      },
+      {
+        "column": "latitude",
+        "frame": "trap latitude",
+        "unit": "decimal degrees"
+      },
+      {
+        "column": "longitude",
+        "frame": "trap longitude",
+        "unit": "decimal degrees"
+      },
+      {
+        "column": "week",
+        "frame": "collection week, restricted to 19 through 40",
+        "unit": "MMWR week"
+      }
+    ],
+    "name": "chicago-wnv-mosquito-trap-week",
+    "positive_label": 1,
+    "post_hoc_columns": [
+      "TEST DATE",
+      "TEST ID",
+      "RESULT"
+    ],
+    "selection": {
+      "evidence": "CDPH documents that female Culex mosquitoes are pooled by trap location and tested by PCR; eligibility is fixed by collection week (WEEK_START) before PCR, and TEST DATE, TEST ID and RESULT are excluded from features.",
+      "kind": "prediction_time"
+    },
+    "split_windows": {
+      "eval": {
+        "end": "2020-11-01T00:00:00.000",
+        "start": "2018-06-01T00:00:00.000"
+      },
+      "holdout": {
+        "end": "2026-10-04T00:00:00.000",
+        "start": "2021-06-01T00:00:00.000"
+      },
+      "train": {
+        "end": "2017-11-01T00:00:00.000",
+        "start": "2007-05-20T00:00:00.000"
+      }
+    },
+    "splits": {
+      "eval": "public/eval.csv",
+      "holdout": "private/holdout.csv",
+      "train": "public/train.csv"
+    },
+    "target": "wnv_positive",
+    "task": {
+      "decision_user": "CDPH Environmental Health vector-control staff deciding, after a trap's weekly catch is sorted and pooled but before PCR, whether to prioritize the batch for testing and target the trap area for larval or adult mosquito control.",
+      "features": [
+        {
+          "availability": "Known when the trap is set, before collection.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Trap design category (GRAVID, CDC, SENTINEL, OVI, MAGNETIC) recorded for the trap-week.",
+          "name": "trap_type"
+        },
+        {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of the trap-week's tested pools identified as CULEX PIPIENS/RESTUANS.",
+          "name": "species_share_pipiens_restuans"
+        },
+        {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of the trap-week's tested pools identified as CULEX RESTUANS.",
+          "name": "species_share_restuans"
+        },
+        {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of the trap-week's tested pools identified as CULEX PIPIENS.",
+          "name": "species_share_pipiens"
+        },
+        {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of the trap-week's tested pools identified as CULEX TERRITANS.",
+          "name": "species_share_territans"
+        },
+        {
+          "availability": "Known after species identification and pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of the trap-week's tested pools in any other Culex species label, including UNSPECIFIED CULEX.",
+          "name": "species_share_other"
+        },
+        {
+          "availability": "Known at pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Sum of NUMBER OF MOSQUITOES across tested Culex pools in the trap-week.",
+          "name": "total_culex_mosquitoes"
+        },
+        {
+          "availability": "Known at pooling, before PCR.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Count of tested Culex pools in the trap-week.",
+          "name": "n_pools"
+        },
+        {
+          "availability": "Known at collection.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "MMWR collection week, restricted to 19 through 40.",
+          "name": "week"
+        },
+        {
+          "availability": "Known at collection.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Collection season year.",
+          "name": "season_year"
+        },
+        {
+          "availability": "Known at collection; current-vintage boundary.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Chicago community area number of the trap.",
+          "name": "community_area"
+        },
+        {
+          "availability": "Known at collection.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Trap latitude in decimal degrees.",
+          "name": "latitude"
+        },
+        {
+          "availability": "Known at collection.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Trap longitude in decimal degrees.",
+          "name": "longitude"
+        },
+        {
+          "availability": "Computed only from training-split labels whose TEST DATE is before the current WEEK_START; eval and holdout may be null.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of tested pools at the same trap that were positive in the prior 28 days, using only earlier labels whose TEST DATE was before the current prediction time. Eval and holdout rows use only training-split labels, so the value is null when no eligible training label exists.",
+          "name": "prior_4wk_trap_positive_rate"
+        },
+        {
+          "availability": "Computed only from training-split labels whose TEST DATE is before the current WEEK_START; eval and holdout may be null.",
+          "evidence_url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data",
+          "meaning": "Share of tested pools in the same community area that were positive in the prior 28 days, using only earlier labels whose TEST DATE was before the current prediction time. Eval and holdout rows use only training-split labels, so the value is null when no eligible training label exists.",
+          "name": "prior_4wk_community_positive_rate"
+        }
+      ],
+      "outcome_horizon": "PCR results for that week's pools, recorded on TEST DATE, typically within 1-2 weeks after collection.",
+      "population": "Trap-weeks from CDPH fixed mosquito traps in Chicago during MMWR weeks 19-40, 2007-2026, with at least one tested female Culex pool. Non-Culex pools are removed at the pool level, and the trap-week is retained when at least one tested Culex pool remains and every included Culex pool has a positive or negative result; UNSPECIFIED CULEX is treated as a Culex label. Zero-mosquito records and trap-weeks with null, TBD, Testing Error or Not Tested Culex results are excluded.",
+      "prediction_time": "Immediately after collection, species identification and pooling of the week's Culex catch, before PCR; approximated by WEEK_START/WEEK_END. Non-Culex pools are dropped from the trap-week; TEST DATE, TEST ID and RESULT are excluded from features.",
+      "question": "Will a Chicago Department of Public Health mosquito trap's weekly Culex collection contain at least one West Nile virus-positive pool?",
+      "simple_references": "Majority class all-negative trap-weeks; MMWR-week seasonal base rate; trap-site historical positivity; last week's same-trap result; community-area historical positivity.",
+      "split_policy": "Chronological by WEEK_START: train 2007-05-20 to 2017-10-31; embargo 2017-11-01 to 2018-05-31; eval 2018-06-01 to 2020-10-31; embargo 2020-11-01 to 2021-05-31; holdout 2021-06-01 to 2026-10-03. No trap-week crosses splits; prior rates use only training-split labels whose TEST DATE is before the scored row.",
+      "usefulness": "WNV is the leading U.S. mosquito-borne disease; a pre-PCR risk score for a trap-week can prioritize laboratory capacity and guide targeted larval or adult mosquito control and public messaging. The label is a laboratory result, not a recorded attribute, so the task tests forward risk rather than copying a field."
+    },
+    "time_column": "week_start",
+    "timing": {
+      "features": {
+        "period": null,
+        "published_days_after_period_end": null,
+        "source_kind": "administrative_record"
+      },
+      "observations": [],
+      "prediction_instant": {
+        "citation": "Prediction is after collection, species sorting and pooling, before PCR; approximated by WEEK_START. CDPH documents pooled PCR testing but does not publish a per-trap-week release timestamp.",
+        "days_after_period_end": null,
+        "kind": "event_time",
+        "period": null
+      },
+      "row_selection": {
+        "fields": [
+          "WEEK_START",
+          "WEEK",
+          "SEASON YEAR"
+        ],
+        "rule": "Eligible rows are trap-weeks with WEEK from 19 through 40, SEASON YEAR from 2007 through 2026, at least one tested Culex pool, and positive or negative results for every included Culex pool; non-Culex pools are dropped at pool level. WEEK_START must parse. The target uses RESULT only after selection."
+      }
+    },
+    "vintage": {
+      "evidence": "The Chicago Data Portal export is a current Socrata snapshot; CDPH states all data are provisional and subject to change, and the export does not expose an as-of date or historical version.",
+      "kind": "current_snapshot"
+    }
+  },
+  "references": {
+    "entity_columns": [],
+    "persistence_column": null,
+    "persistence_direction": 1
+  }
+}

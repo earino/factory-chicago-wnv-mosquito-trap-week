@@ -1,0 +1,85 @@
+{
+  "protocol": "Existing unmodified runner baseline on public validation only; no holdout scoring",
+  "rows": 3488,
+  "metrics": {
+    "full_model": {
+      "auc": 0.7974797865314938,
+      "brier": 0.09603466596716724
+    },
+    "majority_prior": {
+      "auc": 0.5,
+      "brier": 0.09219439965828473
+    },
+    "calendar_identity": {
+      "auc": 0.7120856908276367,
+      "brier": 0.08713165434534949
+    }
+  },
+  "by_year": {
+    "2018": {
+      "rows": 1069,
+      "positive_rate": 0.1421889616463985,
+      "metrics": {
+        "full_model": {
+          "auc": 0.8160047064225447,
+          "brier": 0.1325098654210516
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.1228711455838549
+        },
+        "calendar_identity": {
+          "auc": 0.7051096252080584,
+          "brier": 0.11537362867132726
+        }
+      }
+    },
+    "2019": {
+      "rows": 1280,
+      "positive_rate": 0.09375,
+      "metrics": {
+        "full_model": {
+          "auc": 0.786555316091954,
+          "brier": 0.08833352316543813
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.0853010036479543
+        },
+        "calendar_identity": {
+          "auc": 0.6946372126436782,
+          "brier": 0.08115416247594913
+        }
+      }
+    },
+    "2020": {
+      "rows": 1139,
+      "positive_rate": 0.07550482879719052,
+      "metrics": {
+        "full_model": {
+          "auc": 0.830495373131032,
+          "brier": 0.07045562695927511
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.07114971616292778
+        },
+        "calendar_identity": {
+          "auc": 0.7691148214404028,
+          "brier": 0.06734282119202391
+        }
+      }
+    }
+  },
+  "majority_accuracy": 0.8973623853211009,
+  "calendar_identity_unseen_rows": 0,
+  "persistence": "Not applicable; see construction notes",
+  "limitations": [
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "runner_files": {
+    "train.py": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+    "validate.py": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+    "validate.sh": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+  }
+}

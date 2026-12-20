@@ -1,0 +1,54 @@
+{
+  "name": "chicago-wnv-mosquito-trap-week",
+  "description": "Will a Chicago Department of Public Health mosquito trap's weekly Culex collection contain at least one West Nile virus-positive pool?",
+  "target": "wnv_positive",
+  "positive_label": 1,
+  "id_columns": [
+    "trap_week_id"
+  ],
+  "columns": [
+    "trap_week_id",
+    "week_start",
+    "trap_type",
+    "species_share_pipiens_restuans",
+    "species_share_restuans",
+    "species_share_pipiens",
+    "species_share_territans",
+    "species_share_other",
+    "total_culex_mosquitoes",
+    "n_pools",
+    "week",
+    "season_year",
+    "community_area",
+    "latitude",
+    "longitude",
+    "prior_4wk_trap_positive_rate",
+    "prior_4wk_community_positive_rate",
+    "wnv_positive"
+  ],
+  "rows": {
+    "train": 12657,
+    "eval": 3488,
+    "holdout": 6469
+  },
+  "positive_rate": {
+    "train": 0.11219088251560401,
+    "eval": 0.10263761467889908,
+    "holdout": 0.16494048539186892
+  },
+  "split": {
+    "eval": {
+      "end": "2020-11-01T00:00:00.000",
+      "start": "2018-06-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2026-10-04T00:00:00.000",
+      "start": "2021-06-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2017-11-01T00:00:00.000",
+      "start": "2007-05-20T00:00:00.000"
+    }
+  },
+  "split_description": "Chronological by WEEK_START: train 2007-05-20 to 2017-10-31; embargo 2017-11-01 to 2018-05-31; eval 2018-06-01 to 2020-10-31; embargo 2020-11-01 to 2021-05-31; holdout 2021-06-01 to 2026-10-03. No trap-week crosses splits; all lag and rolling features use only strictly earlier collection weeks, never future rows."
+}
