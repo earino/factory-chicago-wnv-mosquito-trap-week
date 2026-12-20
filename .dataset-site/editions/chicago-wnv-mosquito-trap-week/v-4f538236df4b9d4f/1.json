@@ -1,0 +1,317 @@
+{
+  "artifact_version": "da1532bccf061eb9f5a646c135be50eb18101b3d45d4ab4272c32b766f73858b",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 992,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "804efd9091564933bf5fba3dd80424433dc26ca35ca5f951c7732f92183ed377"
+    },
+    "LICENSE.md": {
+      "bytes": 1008,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "f940deb2fac869943ceba7a15ec88dc5f7c344ba5a67153c7eb1e6be8db6ce54"
+    },
+    "README.md": {
+      "bytes": 6135,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/README.md",
+      "hf_path": "README.md",
+      "sha256": "218fd1a74679e0c2c7e202b158f787f6d2b4727a049bbd7e602819ba4f07a7fe"
+    },
+    "SOURCES.json": {
+      "bytes": 970,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "2e9edfc25deff7b5143023286176ed8dd6e2367b43efc1d58958e41ce03484a0"
+    },
+    "evaluation.json": {
+      "bytes": 2273,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "15b0195b8c28a52590a1884f85e0e498fcd744bffdfa42038d5dcc0e04cc6ee8"
+    },
+    "extract__meta.json": {
+      "bytes": 1623,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "2a3776aa1073be75b370578edb1a516456fabf02b6867a06de3f22e1319c4a7f"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 718477,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "77088631fe3039c98fd4582c72e833a7f3db7668adb66124e11d681213c3e7cc"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 395366,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "fa6aade664b9e596a07117ddce50241a7d40a7c23ed6b2e44362559c9830bec3"
+    },
+    "extract__public__train.csv": {
+      "bytes": 1631740,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "39809f068b97480651504cd3aa44b8463a0c8f4c58602ed2df7735ef2f719b27"
+    },
+    "extract__quality.json": {
+      "bytes": 28035,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "eef781ca04f6f419ca76b2ed8ee37c194a60499e884a71465c5782c9e0cfee6a"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 17433,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "bfb708fc8aa9eadcd81f28d27a15d5e3bd516cb2d803ca419c414f9a42b7c4e5"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 20841,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "604e7035077ee2ca2a10e6bddc9a106a993342f1febcdbabffd71e1d0bb07d32"
+    },
+    "reproduction__construction.json": {
+      "bytes": 29488,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "7036fdb2012897fa0db71f0920398b866fdf322bda0b2e2af14cfad8b3c0e65b"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "308c2c10179775021340b449ae16702f96a833d98c5be9dcb21b35c65b01a69b"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 16867,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "4214fb0e09c8f68d4bbbfe64de47d85c6fb32bc0f5c022a48f62d16eeac25fee"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 6405,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 9335,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "bdfeb9ec83958b1405a08df46b94bd3423549cab94aca4133e79f53953da5df4"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 985338,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "c29522055b8a519ea7f81a683cf945dcb14502521ef0c7030f9dbefa268d9a74"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/download/v-4f538236df4b9d4f/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.7120856908276367,
+      "Validation calendar_identity brier": 0.08713165434534949,
+      "Validation full_model auc": 0.7974797865314938,
+      "Validation full_model brier": 0.09603466596716724,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.09219439965828473
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "chicago-wnv-mosquito-trap-week",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "Chicago Department of Public Health",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-chicago-wnv-mosquito-trap-week",
+  "hf_repository": "earino/factory-chicago-wnv-mosquito-trap-week",
+  "licenses": {
+    "attribution": "Chicago Department of Public Health",
+    "citation": "",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "See Terms of Use"
+  },
+  "limitations": [
+    "Upstream license is the City of Chicago's custom Data Terms of Use, not an open licence; it reserves intellectual property rights and allows the City to require termination of distribution. Any redistribution must include the City's exact required disclaimer, and CC0 applies only to our derived contribution.",
+    "The source is a current-vintage snapshot; the exact sorting and pooling timestamp is not recorded. The decision instant is inferred from the documented collection-sorting-pooling-PCR workflow and approximated by collection week; TEST DATE and TEST ID are excluded.",
+    "Zero-mosquito trap records are included in the source only from 5/28/2024 onward; they are excluded, so the tested-pool denominator is not fully comparable across 2007-2026. The 2026 season is partial and provisional through 2026-10-03.",
+    "Multiple pools per trap-week are aggregated to one trap-week row to reduce dependence; species shares and pool counts are only known after sorting, not at the instant of trap collection.",
+    "Surveillance is not a random sample: trap locations and effort vary over time, and trap placement may respond to prior positives; causal prior-history features can encode past vector-control decisions.",
+    "The data are provisional and subject to change; pools with null, TBD, Testing Error or Not Tested results are excluded.",
+    "NUMBER OF MOSQUITOES ranges from 0 to 77 in the source even though the program describes pools of up to 50; pool-size values are used as recorded.",
+    "No weather, land-use, human-case or mosquito-abundance covariates are included in this first release; adding them would require additional joins and is left as an extension.",
+    "Upstream license is the City of Chicago custom Data Terms of Use, not an open licence; it reserves intellectual property rights and allows the City to require termination of distribution. Redistribution must include the City's required disclaimer.",
+    "The source is a current-vintage, provisional snapshot; it does not provide an as-of date or historical version, and the exact sorting, pooling and PCR release timestamp is not published. Prediction time is approximated by collection week.",
+    "Zero-mosquito trap records are included in the source only from 5/28/2024 onward; they are excluded, so the tested-pool denominator is not fully comparable across 2007-2026.",
+    "The 2026 season is partial and provisional through 2026-10-03.",
+    "Multiple pools per trap-week are aggregated to one row; species composition and pool counts are known only after collection and sorting, not at the instant the trap is set.",
+    "Surveillance is not a random sample; trap locations and effort vary over time, and trap placement may respond to prior positives, so prior-history features can encode past vector-control decisions.",
+    "The source species label UNSPECIFIED CULEX is treated as Culex and counted in species_share_other; non-Culex pools are removed at the pool level, and a trap-week remains eligible when at least one tested Culex pool is present.",
+    "Pools with null, TBD, Testing Error or Not Tested results are excluded at trap-week level; unknown outcomes are never converted to negative labels.",
+    "Prior 4-week rates for eval and holdout use only training-split labels whose TEST DATE is before the scored row. Because scored eval and holdout labels are excluded and the split policy has seasonal embargoes, these rates are null when no eligible training label falls in the 28-day lookback; they are not imputed as zero.",
+    "Some included trap-weeks may lack TEST DATE; those labels cannot contribute to prior-rate history, and no date is imputed.",
+    "No weather, land-use, human-case or mosquito-abundance covariates are included; pool sizes are used as recorded even when above the documented 50-mosquito target.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "Will a Chicago Department of Public Health mosquito trap's weekly Culex collection contain at least one West Nile virus-positive pool?",
+      "Population: Trap-weeks from CDPH fixed mosquito traps in Chicago during MMWR weeks 19-40, 2007-2026, with at least one tested female Culex pool. Non-Culex pools are removed at the pool level, and the trap-week is retained when at least one tested Culex pool remains and every included Culex pool has a positive or negative result; UNSPECIFIED CULEX is treated as a Culex label. Zero-mosquito records and trap-weeks with null, TBD, Testing Error or Not Tested Culex results are excluded.",
+      "Target: 1 if any tested Culex pool from the trap-week has RESULT equal to 'positive' (case-insensitive; 'pos'/'POS' normalized to positive); 0 if every tested pool has RESULT 'negative'. Exclude the trap-week if any pool result is null, 'TBD', 'Testing Error' or 'Not Tested', and exclude zero-mosquito trap records.",
+      "Prediction time: Immediately after collection, species identification and pooling of the week's Culex catch, before PCR; approximated by WEEK_START/WEEK_END. Non-Culex pools are dropped from the trap-week; TEST DATE, TEST ID and RESULT are excluded from features.",
+      "Splits: Chronological by WEEK_START: train 2007-05-20 to 2017-10-31; embargo 2017-11-01 to 2018-05-31; eval 2018-06-01 to 2020-10-31; embargo 2020-11-01 to 2021-05-31; holdout 2021-06-01 to 2026-10-03. No trap-week crosses splits; all lag and rolling features use only strictly earlier collection weeks, never future rows.",
+      "Outcome horizon: PCR results for that week's pools, recorded on TEST DATE, typically within 1-2 weeks after collection.",
+      "Inputs: trap_type: Trap design category (GRAVID, CDC, SENTINEL, OVI, MAGNETIC) recorded for the trap-week.; species_share_pipiens_restuans: Share of the trap-week's tested pools identified as CULEX PIPIENS/RESTUANS.; species_share_restuans: Share of the trap-week's tested pools identified as CULEX RESTUANS.; species_share_pipiens: Share of the trap-week's tested pools identified as CULEX PIPIENS.; species_share_territans: Share of the trap-week's tested pools identified as CULEX TERRITANS.; species_share_other: Share of the trap-week's tested pools in any other Culex species label, including UNSPECIFIED CULEX.; total_culex_mosquitoes: Sum of NUMBER OF MOSQUITOES across tested Culex pools in the trap-week.; n_pools: Count of tested Culex pools in the trap-week.; week: MMWR collection week, restricted to 19 through 40.; season_year: Collection season year.; community_area: Chicago community area number of the trap.; latitude: Trap latitude in decimal degrees.; longitude: Trap longitude in decimal degrees.; prior_4wk_trap_positive_rate: Share of tested pools at the same trap that were positive in the prior 28 days, using only earlier labels whose TEST DATE was before the current prediction time. Eval and holdout rows use only training-split labels, so the value is null when no eligible training label exists.; prior_4wk_community_positive_rate: Share of tested pools in the same community area that were positive in the prior 28 days, using only earlier labels whose TEST DATE was before the current prediction time. Eval and holdout rows use only training-split labels, so the value is null when no eligible training label exists."
+    ],
+    "title": "Chicago Wnv Mosquito Trap Week"
+  },
+  "publication_commits": {
+    "github": "b89d4e6a905e6253df99924afa6d24e36eb5aefa",
+    "huggingface": "48116a77f959dd3c9184ef7cdb09becdb724eda9"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "92183c1427a24e6a904b683f76aa15593b8f290631e8819f4f3d2c9cd9f4286d",
+  "release_date": "2026-12-20",
+  "release_schema": "factory-1",
+  "release_tag": "v-4f538236df4b9d4f",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "Chicago Department of Public Health",
+    "url": "https://data.cityofchicago.org/Health-Human-Services/West-Nile-Virus-WNV-Mosquito-Test-Results/jqe8-8r6s/about_data"
+  },
+  "splits": {
+    "eval": {
+      "rows": 3488
+    },
+    "holdout": {
+      "rows": 6469
+    },
+    "train": {
+      "rows": 12657
+    }
+  },
+  "summary": "Will a Chicago Department of Public Health mosquito trap's weekly Culex collection contain at least one West Nile virus-positive pool?",
+  "task_type": "binary-classification",
+  "title": "Chicago Wnv Mosquito Trap Week",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week",
+    "github_release": "https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/tag/v-4f538236df4b9d4f",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-chicago-wnv-mosquito-trap-week",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-chicago-wnv-mosquito-trap-week/tree/v-4f538236df4b9d4f",
+    "version": "https://earino.github.io/factory-chicago-wnv-mosquito-trap-week/versions/v-4f538236df4b9d4f/",
+    "website": "https://earino.github.io/factory-chicago-wnv-mosquito-trap-week/"
+  }
+}

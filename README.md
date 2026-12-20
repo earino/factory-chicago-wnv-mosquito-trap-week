@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-4f538236df4b9d4f**
+
+[Dataset website](https://earino.github.io/factory-chicago-wnv-mosquito-trap-week/versions/v-4f538236df4b9d4f/) · [GitHub release](https://github.com/earino/factory-chicago-wnv-mosquito-trap-week/releases/tag/v-4f538236df4b9d4f) · [Hugging Face](https://huggingface.co/datasets/earino/factory-chicago-wnv-mosquito-trap-week/tree/v-4f538236df4b9d4f) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: da1532bccf061eb9f5a646c135be50eb18101b3d45d4ab4272c32b766f73858b
+<!-- /dataset-factory:links -->
+
 # West Nile virus positivity in Chicago mosquito trap-week collections
 
 Will a Chicago Department of Public Health mosquito trap's weekly Culex collection contain at least one West Nile virus-positive pool?
